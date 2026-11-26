@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Nurey Template</title>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#F1F5F3;--sf:#FFFFFF;--ink:#0D1B17;--mut:#58665F;--ln:#D3DCD7;--ac:#0A7C66;--acs:#DDF1EB;--on:#FFFFFF;color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0B1210;--sf:#141E1B;--ink:#E8F0EC;--mut:#93A39B;--ln:#27352F;--ac:#3DD6B0;--acs:#173A31;--on:#07130F;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0B1210;--sf:#141E1B;--ink:#E8F0EC;--mut:#93A39B;--ln:#27352F;--ac:#3DD6B0;--acs:#173A31;--on:#07130F;color-scheme:dark}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Plus Jakarta Sans",system-ui,sans-serif}
+main{max-width:760px;margin:0 auto;padding:24px 16px 140px}
+button,input,select,textarea{font:inherit;color:inherit}
+button:focus-visible,input:focus-visible,select:focus-visible,summary:focus-visible,a:focus-visible{outline:3px solid var(--ac);outline-offset:2px}
+.hero{display:flex;gap:16px;align-items:center}
+.logo{width:76px;height:76px;border-radius:50%;background:var(--ac);color:var(--on);display:grid;place-items:center;font-size:30px;font-weight:800;flex:none}
+h1{margin:0;font-size:clamp(26px,6vw,36px);line-height:1.1;font-weight:800;letter-spacing:-.02em}
+.tag{color:var(--mut);margin:4px 0 0}
+.cta{display:flex;gap:10px;margin:18px 0;flex-wrap:wrap}
+.b{display:inline-flex;align-items:center;justify-content:center;padding:12px 18px;border-radius:12px;border:2px solid var(--ink);background:transparent;font-weight:600;text-decoration:none;color:var(--ink);cursor:pointer}
+.b.p{background:var(--ac);border-color:var(--ac);color:var(--on)}
+.b:disabled{opacity:.45;cursor:not-allowed}
+.trust{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:0 0 22px}
+.trust div{background:var(--sf);border:1px solid var(--ln);border-radius:12px;padding:10px;font-size:13px;line-height:1.35}
+.trust b{display:block;font-size:14px}
+.tools{display:flex;flex-direction:column;gap:10px;margin-bottom:14px}
+.q{width:100%;padding:12px 14px;border-radius:12px;border:2px solid var(--ln);background:var(--sf)}
+.chips{display:flex;gap:8px;overflow-x:auto;padding-bottom:4px}
+.chip{padding:8px 14px;border-radius:99px;border:1px solid var(--ln);background:var(--sf);cursor:pointer;white-space:nowrap;font-weight:600}
+.chip[aria-pressed="true"]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.grid{display:grid;gap:12px;grid-template-columns:repeat(auto-fill,minmax(260px,1fr))}
+.card{background:var(--sf);border:1px solid var(--ln);border-radius:16px;overflow:hidden;display:flex;flex-direction:column}
+.th{height:110px;background:var(--acs);display:flex;align-items:flex-end;justify-content:space-between;padding:12px}
+.fmt{background:var(--ink);color:var(--bg);font-weight:800;font-size:13px;padding:3px 9px;border-radius:6px}
+.kat{font-size:13px;font-weight:600;color:var(--ac)}
+.cb{padding:14px;display:flex;flex-direction:column;gap:6px;flex:1}
+.cb h3{margin:0;font-size:17px;line-height:1.25}
+.cb p{margin:0;color:var(--mut);font-size:14px}
+.pr{font-size:20px;font-weight:800;margin-top:auto}
+.act{display:flex;gap:8px;margin-top:8px}
+.act .b{padding:9px 12px;flex:1;font-size:14px}
+h2{font-size:22px;margin:36px 0 10px;letter-spacing:-.01em}
+details{background:var(--sf);border:1px solid var(--ln);border-radius:12px;padding:12px 14px;margin:8px 0}
+summary{cursor:pointer;font-weight:600}
+details p,details ol,details ul{color:var(--mut);margin:8px 0 0}
+dialog{border:0;border-radius:18px;padding:0;max-width:520px;width:calc(100% - 24px);background:var(--sf);color:var(--ink)}
+dialog::backdrop{background:rgba(0,0,0,.55)}
+.dl{padding:20px;display:flex;flex-direction:column;gap:12px;max-height:85vh;overflow:auto}
+.dl h3{margin:0;font-size:22px}
+.meta{display:grid;grid-template-columns:auto 1fr;gap:4px 14px;font-size:14px}
+.meta dt{color:var(--mut)}.meta dd{margin:0}
+.vr label{display:flex;justify-content:space-between;gap:10px;padding:10px 12px;border:2px solid var(--ln);border-radius:10px;margin:6px 0;cursor:pointer}
+.vr input{accent-color:var(--ac)}
+.vr label:has(input:checked){border-color:var(--ac);background:var(--acs)}
+.bar{position:fixed;left:0;right:0;bottom:0;background:var(--sf);border-top:1px solid var(--ln);padding:12px 16px calc(12px + env(safe-area-inset-bottom,0px));display:flex;justify-content:center}
+.bar .in{max-width:760px;width:100%;display:flex;align-items:center;gap:12px}
+.bar .tt{flex:1}
+.bar small{color:var(--mut);display:block}
+.cart{display:flex;flex-direction:column;gap:10px}
+.it{display:flex;justify-content:space-between;gap:10px;align-items:center;padding:8px 0;border-bottom:1px solid var(--ln)}
+.it button{border:0;background:transparent;color:var(--mut);cursor:pointer;text-decoration:underline}
+textarea{width:100%;min-height:150px;padding:10px;border-radius:10px;border:2px solid var(--ln);background:var(--bg);font-size:14px}
+.note{font-size:13px;color:var(--mut)}
+.x{align-self:flex-end;border:0;background:transparent;font-size:15px;cursor:pointer;color:var(--mut)}
+footer{margin-top:36px;color:var(--mut);font-size:13px}
+</style>
+</head>
+<body>
+<main>
+<header class="hero"><div class="logo" id="lg">T</div><div><h1 id="nm"></h1><p class="tag" id="tg"></p></div></header>
+<div class="cta"><a class="b p" id="waTop" target="_blank" rel="noopener">Tanya lewat WhatsApp</a><a class="b" id="igTop" target="_blank" rel="noopener">DM Instagram</a></div>
+<div class="trust"><div><b>Harga jelas</b>Tidak ada biaya tersembunyi</div><div><b>Isi file dirinci</b>Tahu isinya sebelum beli</div><div><b>Bayar dulu setelah konfirmasi</b>Stok dan metode dicek</div></div>
+
+<div class="tools"><input class="q" id="q" type="search" placeholder="Cari template, misalnya makalah atau Excel" aria-label="Cari produk"><div class="chips" id="chips"></div></div>
+<div class="grid" id="gr"></div>
+<p class="note" id="kosong" hidden>Produk tidak ditemukan. Coba kata lain, atau tanyakan lewat WhatsApp, mungkin bisa dibuatkan.</p>
+
+<h2>Cara pesan</h2>
+<details open><summary>Empat langkah</summary><ol><li>Pilih produk dan varian, lalu tekan Tambah.</li><li>Buka keranjang, isi nama, pilih cara bayar.</li><li>Kirim pesan otomatis lewat WhatsApp atau Instagram.</li><li>Setelah pembayaran dikonfirmasi, file dikirim lewat chat atau tautan unduhan.</li></ol></details>
+<h2>Kebijakan yang jelas</h2>
+<details><summary>Pembayaran</summary><p>Lewat transfer bank, QRIS, atau dompet digital. Detail rekening dikirim di chat setelah stok dikonfirmasi. Jangan transfer sebelum dikonfirmasi.</p></details>
+<details><summary>Pengiriman file</summary><p>Produk digital dikirim lewat chat atau tautan Google Drive setelah pembayaran dikonfirmasi. Biasanya dalam hitungan menit di jam aktif. Jasa dikerjakan sesuai estimasi yang tertulis di produk.</p></details>
+<details><summary>Revisi dan pengembalian dana</summary><p>Produk digital tidak bisa dikembalikan setelah file dikirim. Jika file rusak atau tidak sesuai deskripsi, kami ganti atau kembalikan dana. Jasa mendapat satu kali revisi minor.</p></details>
+<details><summary>Lisensi pemakaian</summary><p>Untuk pemakaian pribadi atau pekerjaanmu sendiri. Dilarang menjual ulang atau membagikan file ke orang lain.</p></details>
+<details><summary>Jam balas</summary><p id="jam"></p></details>
+<footer>Semua harga dalam rupiah. Isi produk di halaman ini adalah contoh dan akan disesuaikan dengan produk asli.</footer>
+</main>
+
+<div class="bar"><div class="in"><div class="tt"><b id="bn">Keranjang kosong</b><small id="bs">Pilih produk dulu</small></div><button class="b p" id="bo" disabled>Lihat keranjang</button></div></div>
+
+<dialog id="dp"><div class="dl" id="dpb"></div></dialog>
+<dialog id="dc"><div class="dl"><button class="x" id="dcx">Tutup</button><h3>Keranjang</h3><div class="cart" id="ci"></div><input class="q" id="nb" placeholder="Nama kamu" aria-label="Nama kamu"><select class="q" id="by" aria-label="Cara bayar"><option>Transfer bank</option><option>QRIS</option><option>E-wallet (DANA, OVO, GoPay)</option></select><textarea id="ms" readonly aria-label="Pratinjau pesan"></textarea><p class="note">Pesan ini yang akan dikirim. Belum ada pembayaran sebelum kamu menerima konfirmasi stok dan detail bayar.</p><a class="b p" id="wa" target="_blank" rel="noopener">Kirim lewat WhatsApp</a><button class="b" id="ig">Salin pesan dan buka Instagram</button><p class="note" id="st" role="status"></p></div></dialog>
+
+<script>
+const CFG={toko:'Nurey Template',tagline:'Template makalah, portofolio, Excel, dan frame yang rapi dan siap pakai.',wa:'6285257104256',ig:'in.nryh',jam:'Setiap hari 08.00 sampai 21.00 WIB. Di luar jam itu dibalas di jam berikutnya.'};
+const P=[
+{id:'mk',k:'Dokumen',n:'Template Makalah Kampus',h:15000,f:'.docx',u:'Word 2016 ke atas atau WPS',s:'sekitar 1 MB',d:'Makalah rapi tanpa pusing format. Cover, daftar isi otomatis, nomor halaman, dan gaya heading sudah diatur.',i:['Cover makalah (3 gaya)','Daftar isi dan nomor halaman otomatis','Gaya judul, paragraf, dan kutipan siap pakai','Panduan singkat satu halaman cara memakai']},
+{id:'ar',k:'Dokumen',n:'Template Artikel Ilmiah (Footnote Chicago)',h:25000,f:'.docx',u:'Word 2016 ke atas atau WPS',s:'sekitar 1 MB',d:'Struktur artikel dari abstrak sampai daftar pustaka, dengan contoh footnote dan bibliografi gaya Chicago.',i:['Struktur abstrak, pendahuluan, pembahasan, penutup','Contoh footnote dan bibliografi','Margin dan spasi umum jurnal kampus','Catatan: tetap sesuaikan dengan pedoman jurnal tujuanmu']},
+{id:'pf',k:'Portofolio',n:'Template CV dan Portofolio',h:20000,f:'.docx',u:'Word 2016 ke atas atau WPS',s:'sekitar 2 MB',d:'CV satu halaman dan portofolio kreatif yang tinggal diisi, cocok untuk melamar kerja atau freelance.',i:['CV satu halaman','Halaman portofolio dengan tempat gambar','Pilihan warna dan font yang sudah dicoba','Panduan mengisi'],v:[{n:'Versi Word',h:20000},{n:'Word, PDF contoh, dan panduan isi',h:30000}]},
+{id:'kas',k:'Excel',n:'Template Kas UMKM',h:35000,f:'.xlsx',u:'Excel 2016 ke atas atau Google Sheets',s:'sekitar 500 KB',d:'Catat pemasukan dan pengeluaran harian, rekap bulanan otomatis.',i:['Sheet catatan harian','Rekap bulanan otomatis','Ringkasan untung rugi','Contoh data yang bisa dihapus']},
+{id:'abs',k:'Excel',n:'Template Absensi dan Nilai',h:30000,f:'.xlsx',u:'Excel 2016 ke atas atau Google Sheets',s:'sekitar 500 KB',d:'Absensi dan rekap nilai siswa atau peserta dengan rumus otomatis.',i:['Daftar hadir per bulan','Rekap persentase kehadiran','Rekap nilai dan rata-rata','Petunjuk pemakaian']},
+{id:'fr',k:'Frame',n:'Paket Frame Photobooth',h:25000,f:'.png',u:'Canva, Photoshop, aplikasi photobooth',s:'sekitar 10 MB',d:'Frame strip untuk photobooth acara atau kafe, siap dipasang.',i:['3 frame strip PNG transparan','File sumber agar teks bisa diganti','Panduan memasang di photobooth']},
+{id:'jl',k:'Jasa',n:'Jasa Rapikan Makalah (Layout)',h:50000,f:'Jasa',u:'Kamu kirim file Word',s:'tidak ada',d:'Format makalahmu dirapikan: heading, daftar isi, nomor halaman, kutipan. Isi tulisan tidak diubah.',i:['Estimasi pengerjaan 1 sampai 2 hari','Satu kali revisi minor','File hasil dalam .docx'],v:[{n:'Sampai 20 halaman',h:50000},{n:'21 sampai 50 halaman',h:90000}]}
+];
+const $=id=>document.getElementById(id),rp=n=>'Rp'+n.toLocaleString('id-ID');
+let cart=[],kat='Semua';
+try{cart=JSON.parse(localStorage.getItem('cart')||'[]')}catch(e){cart=[]}
+const sv=()=>{try{localStorage.setItem('cart',JSON.stringify(cart))}catch(e){}};
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+$('nm').textContent=CFG.toko;$('tg').textContent=CFG.tagline;$('lg').textContent=CFG.toko.charAt(0);$('jam').textContent=CFG.jam;
+$('waTop').href='https://wa.me/'+CFG.wa+'?text='+encodeURIComponent('Halo, saya mau tanya produk di toko.');
+$('igTop').href='https://ig.me/m/'+CFG.ig;
+document.title=CFG.toko;
+const cats=['Semua',...new Set(P.map(p=>p.k))];
+$('chips').innerHTML=cats.map(c=>'<button class="chip" data-c="'+c+'" aria-pressed="'+(c===kat)+'">'+c+'</button>').join('');
+$('chips').onclick=e=>{const c=e.target.dataset.c;if(!c)return;kat=c;document.querySelectorAll('.chip').forEach(b=>b.setAttribute('aria-pressed',b.dataset.c===c));list()};
+$('q').oninput=list;
+function from(p){return p.v?Math.min(...p.v.map(v=>v.h)):p.h}
+function list(){
+ const q=$('q').value.toLowerCase().trim();
+ const r=P.filter(p=>(kat==='Semua'||p.k===kat)&&(p.n+' '+p.d+' '+p.k).toLowerCase().includes(q));
+ $('kosong').hidden=r.length>0;
+ $('gr').innerHTML=r.map(p=>'<article class="card"><div class="th"><span class="kat">'+p.k+'</span><span class="fmt">'+esc(p.f)+'</span></div><div class="cb"><h3>'+esc(p.n)+'</h3><p>'+esc(p.d)+'</p><div class="pr">'+(p.v?'Mulai ':'')+rp(from(p))+'</div><div class="act"><button class="b" data-d="'+p.id+'">Detail</button><button class="b p" data-a="'+p.id+'">Tambah</button></div></div></article>').join('');
+}
+$('gr').onclick=e=>{const d=e.target.dataset.d,a=e.target.dataset.a;if(d)detail(d);if(a){const p=P.find(x=>x.id===a);if(p.v)detail(a);else add(p,null)}};
+function detail(id){
+ const p=P.find(x=>x.id===id);
+ $('dpb').innerHTML='<button class="x" id="dpx">Tutup</button><h3>'+esc(p.n)+'</h3><p>'+esc(p.d)+'</p><dl class="meta"><dt>Format</dt><dd>'+esc(p.f)+'</dd><dt>Kompatibel</dt><dd>'+esc(p.u)+'</dd><dt>Ukuran file</dt><dd>'+esc(p.s)+'</dd><dt>Pengiriman</dt><dd>Lewat chat setelah pembayaran dikonfirmasi</dd></dl><div><b>Isi paket</b><ul>'+p.i.map(i=>'<li>'+esc(i)+'</li>').join('')+'</ul></div>'+
+ (p.v?'<div class="vr"><b>Pilih varian</b>'+p.v.map((v,j)=>'<label><span><input type="radio" name="vr" value="'+j+'"'+(j===0?' checked':'')+'> '+esc(v.n)+'</span><b>'+rp(v.h)+'</b></label>').join('')+'</div>':'<div class="pr">'+rp(p.h)+'</div>')+
+ '<button class="b p" id="dpa">Tambah ke keranjang</button>';
+ $('dp').showModal();
+ $('dpx').onclick=()=>$('dp').close();
+ $('dpa').onclick=()=>{let v=null;if(p.v){const j=document.querySelector('input[name=vr]:checked').value;v=p.v[j]}add(p,v);$('dp').close()};
+}
+function add(p,v){
+ const n=v?p.n+' ('+v.n+')':p.n,h=v?v.h:p.h,key=p.id+(v?v.n:'');
+ const x=cart.find(c=>c.key===key);
+ if(!x)cart.push({key,n,h});
+ sv();bar();
+}
+function bar(){
+ const t=cart.reduce((a,c)=>a+c.h,0);
+ $('bn').textContent=cart.length?cart.length+' produk':'Keranjang kosong';
+ $('bs').textContent=cart.length?'Total '+rp(t):'Pilih produk dulu';
+ $('bo').disabled=!cart.length;
+}
+function msg(){
+ const t=cart.reduce((a,c)=>a+c.h,0),nm=$('nb').value.trim();
+ return 'Halo '+CFG.toko+', saya mau pesan:\n'+cart.map((c,i)=>(i+1)+'. '+c.n+' - '+rp(c.h)).join('\n')+'\n\nTotal: '+rp(t)+'\nNama: '+(nm||'-')+'\nCara bayar: '+$('by').value+'\n\nMohon konfirmasi stok dan detail pembayarannya. Terima kasih.';
+}
+function cartUI(){
+ $('ci').innerHTML=cart.length?cart.map((c,i)=>'<div class="it"><span>'+esc(c.n)+'<br><b>'+rp(c.h)+'</b></span><button data-r="'+i+'">Hapus</button></div>').join(''):'<p class="note">Keranjang kosong.</p>';
+ $('ms').value=cart.length?msg():'';
+ $('wa').href='https://wa.me/'+CFG.wa+'?text='+encodeURIComponent(msg());
+ $('wa').style.pointerEvents=cart.length?'auto':'none';$('wa').style.opacity=cart.length?1:.45;
+ $('ig').disabled=!cart.length;
+}
+$('bo').onclick=()=>{cartUI();$('st').textContent='';$('dc').showModal()};
+$('dcx').onclick=()=>$('dc').close();
+$('ci').onclick=e=>{const r=e.target.dataset.r;if(r===undefined)return;cart.splice(+r,1);sv();bar();cartUI()};
+$('nb').oninput=cartUI;$('by').onchange=cartUI;
+$('ig').onclick=async()=>{
+ let ok=false;
+ try{await navigator.clipboard.writeText(msg());ok=true}catch(e){}
+ $('st').textContent=ok?'Pesan disalin. Tempel di chat Instagram.':'Salin pesan di kotak di atas, lalu tempel di chat Instagram.';
+ window.open('https://ig.me/m/'+CFG.ig,'_blank','noopener');
+};
+document.querySelectorAll('dialog').forEach(d=>d.addEventListener('click',e=>{if(e.target===d)d.close()}));
+list();bar();
+</script>
+</body>
+</html>
